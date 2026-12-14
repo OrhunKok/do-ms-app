@@ -4,12 +4,22 @@ The DO-MS app for Macs with Apple silicon, running macOS 14 or newer. DO-MS draw
 the QC plots that answer whether an LC-MS/MS run is healthy, from a search's output
 or from the raw files themselves.
 
-Download **DO-MS-standalone-macOS.zip** from the
-[latest release](https://github.com/OrhunKok/do-ms-app/releases/latest), open it,
-and move DO-MS.app to Applications. The app is not signed with an Apple Developer
-ID, so the first time macOS says that it cannot check it: open System Settings →
-Privacy & Security, choose **Open Anyway** beside the message about DO-MS, and open
-the app again.
+## Installing it
+
+1. Download **DO-MS-standalone-macOS.zip** from the
+   [latest release](https://github.com/OrhunKok/do-ms-app/releases/latest) and open it.
+2. Move **DO-MS.app** to your Applications folder.
+3. The app is not notarized by Apple, and macOS refuses to open a downloaded app
+   that is not. Open Terminal (Applications → Utilities → Terminal), paste this line
+   and press return:
+
+   ```
+   xattr -dr com.apple.quarantine /Applications/DO-MS.app
+   ```
+
+   It tells macOS that the app came from somewhere you trust. Without it, the app
+   starts and closes again at once, with no message.
+4. Open DO-MS from Applications.
 
 Every file is read on the Mac itself, and nothing is uploaded anywhere. Once the app
 is in Applications it downloads each new release itself and asks before opening it.
